@@ -16,6 +16,14 @@ if (isset($_SESSION['usuID'])) {
     require_once("./utils/navbar_nao-logado.php");
 }
 ?>
+<?php if (!empty($_SESSION['erroCadastro'])): ?>
+    <div class="container" style="margin-top:18px;">
+        <div class="alert alert-danger" role="alert">
+            <?php echo htmlspecialchars($_SESSION['erroCadastro']); ?>
+        </div>
+    </div>
+    <?php unset($_SESSION['erroCadastro']); ?>
+<?php endif; ?>
 <br>
 <br>
 

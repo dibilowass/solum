@@ -57,7 +57,6 @@ if (isset($_SESSION['usuID'])) {
 <section class="banner-planeta">
   <div class="overlay"></div>
 
-  <!-- Vines in corners (decorative, pointer-events:none). Each contains an inline SVG so we can animate the path drawing and leaves. -->
   <div class="vine vine-tl" aria-hidden="true">
     <svg viewBox="0 0 200 200" preserveAspectRatio="xMinYMin meet" class="vine-svg" aria-hidden="true">
       <path class="vine-path" d="M0 200 C50 150 50 50 140 0" fill="none" stroke="#ff8c3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
@@ -244,7 +243,6 @@ if (isset($_SESSION['usuID'])) {
   position: relative;
 }
 
-/* move the scene down slightly so navbar doesn't clip the top */
 .plant-scene { margin-top: 28px; }
 
 .pot {
