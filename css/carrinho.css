@@ -1,7 +1,28 @@
+./* Theme mappings to match global styles (felly.css) */
+:root {
+    /* map carrinho-specific vars to the global theme variables when available */
+    --primary-color: var(--primary-blue, #304269);
+    --accent-color: var(--primary-orange, #ff6b00);
+    --secondary-color: var(--primary-blue, #304269);
+    --white: var(--white, #ffffff);
+    --text-light: var(--medium-gray, #64748B);
+    --text-dark: var(--dark-gray, #334155);
+    --border-light: var(--light-gray, #F8FAFC);
+    --success-color: var(--success-green, #10B981);
+    --error-color: #dc3545;
+    --shadow: var(--shadow-light, 0 1px 3px rgba(0,0,0,0.08));
+    --shadow-hover: var(--shadow-medium, 0 4px 6px rgba(0,0,0,0.1));
+    --background-light: var(--light-gray, #F8FAFC);
+    --border-radius: var(--border-radius, 0);
+    --transition: var(--transition, all 0.3s ease);
+}
+
 .pagina-carrinho {
     padding: 2rem 0;
     min-height: 80vh;
     background: var(--background-light);
+    font-family: 'Zain', 'Work Sans', sans-serif;
+    color: var(--text-dark);
 }
 
 .carrinho-header {

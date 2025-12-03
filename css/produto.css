@@ -136,6 +136,77 @@ font-size: 3vh;
 
 }
 
+/* Estilos de avaliações (coerentes com o site) */
+.avaliacoes{
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  font-family: "Zain", sans-serif;
+  color: #304269;
+}
+
+.avaliacoes h4{
+  margin: 0 0 12px 0;
+  color: #ff6b00;
+  font-size: 1.6rem;
+}
+
+.avaliacao-message{
+  padding: 10px;
+  background: #f0f7ff;
+  border-left: 4px solid #304269;
+  margin-bottom: 12px;
+  color: #304269;
+}
+
+.avaliacao-form label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+.avaliacao-form .form-row{ margin-bottom:10px; }
+
+.avaliacao-form select,
+.avaliacao-form textarea{
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 6px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.avaliacao-form textarea{ resize:vertical; min-height:72px; }
+
+.avaliacao-list{ margin-top:12px; }
+
+.avaliacao-item{ border-bottom:1px solid #eee; padding:12px 0; }
+.avaliacao-usuario{ font-weight:700; color:#304269; }
+.avaliacao-stars{ color:#ffb400; margin-left:8px; }
+.avaliacao-text{ margin:8px 0 4px 0; color:#333; }
+.avaliacao-data{ color:#888; font-size:0.85rem; }
+
+.btn-success{ background:#304269; border-color:#304269; }
+.btn-success:hover{ background:#243954; }
+
+/* Container específico para avaliações abaixo do produto */
+.container-avaliacoes{
+  margin: 2% 5%;
+}
+
+.btn-delete{
+  background: transparent;
+  border: 1px solid #ff6b00;
+  color: #ff6b00;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight:600;
+}
+.btn-delete:hover{ background:#fff6f0; }
+
 
 .container-display-produto-loja{
 

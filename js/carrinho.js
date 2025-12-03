@@ -1,22 +1,17 @@
-let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+// centralized state
 let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+// carrinhoAtual already initialized above
 
 document.addEventListener('DOMContentLoaded', function() {
     atualizarContadores();
-    inicializarEventos();
 });
 
 function atualizarContadores() {
     const contadorCarrinho = document.getElementById('contadorCarrinho');
     const contadorFavoritos = document.getElementById('contadorFavoritos');
-    
-    if (contadorCarrinho) {
-        contadorCarrinho.textContent = carrinho.length;
-    }
-    
-    if (contadorFavoritos) {
-        contadorFavoritos.textContent = favoritos.length;
-    }
+    if (contadorCarrinho) contadorCarrinho.textContent = (carrinhoAtual || []).length;
+    if (contadorFavoritos) contadorFavoritos.textContent = (favoritos || []).length;
+    if (typeof refreshBadges === 'function') refreshBadges();
 }
 
 // Call this when cart/favorites change
@@ -184,47 +179,59 @@ function atualizarItemVisual(index) {
 
 
 function removerItem(index) {
-    if (confirm('Tem certeza que deseja remover este item?')) {
-        const itemElement = document.querySelector(`[data-index="${index}"]`);
-        
-     
-        itemElement.classList.add('removendo');
-        
-        setTimeout(() => {
+    if (!(index >= 0 && index < (carrinhoAtual || []).length)) {
+        mostrarMensagem('Item não encontrado no carrinho', 'erro');
+        return;
+    }
+
+    if (!confirm('Tem certeza que deseja remover este item?')) return;
+
+    const itemElement = document.querySelector(`[data-index="${index}"]`);
+    if (itemElement) itemElement.classList.add('removendo');
+
+    setTimeout(() => {
+        try {
             carrinhoAtual.splice(index, 1);
             salvarCarrinho();
             carregarCarrinho();
             atualizarResumo();
             atualizarContadores();
             mostrarMensagem('Item removido do carrinho', 'aviso');
-        }, 300);
-    }
+        } catch (e) {
+            console.error('Erro ao remover item:', e);
+            mostrarMensagem('Erro ao remover item', 'erro');
+        }
+    }, 300);
 }
 
 
 function moverParaFavoritos(index) {
-    const item = carrinhoAtual[index];
-    
-  
-    let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
-    if (!favoritos.includes(item.id)) {
-        favoritos.push(item.id);
-        localStorage.setItem('favoritos', JSON.stringify(favoritos));
+    if (!(index >= 0 && index < (carrinhoAtual || []).length)) {
+        mostrarMensagem('Item não encontrado no carrinho', 'erro');
+        return;
     }
-    
-   
+
+    const item = carrinhoAtual[index];
+    let favs = JSON.parse(localStorage.getItem('favoritos')) || [];
+    if (!favs.includes(item.id)) {
+        favs.push(item.id);
+        localStorage.setItem('favoritos', JSON.stringify(favs));
+        favoritos = favs;
+    }
+
     carrinhoAtual.splice(index, 1);
     salvarCarrinho();
     carregarCarrinho();
     atualizarResumo();
     atualizarContadores();
-    
+
     mostrarMensagem('Item movido para favoritos!', 'sucesso');
 }
 
 
 function limparCarrinho() {
-    if (confirm('Tem certeza que deseja limpar todo o carrinho?')) {
+    if (!confirm('Tem certeza que deseja limpar todo o carrinho?')) return;
+    try {
         carrinhoAtual = [];
         cupomAplicado = null;
         salvarCarrinho();
@@ -232,6 +239,9 @@ function limparCarrinho() {
         atualizarResumo();
         atualizarContadores();
         mostrarMensagem('Carrinho limpo!', 'aviso');
+    } catch (e) {
+        console.error('Erro ao limpar carrinho:', e);
+        mostrarMensagem('Erro ao limpar o carrinho', 'erro');
     }
 }
 
@@ -459,25 +469,10 @@ function adicionarCarrinhoRapido(produtoId) {
 }
 function salvarCarrinho() {
     localStorage.setItem('carrinho', JSON.stringify(carrinhoAtual));
-    // keep top-level carrinho in sync and refresh badges
-    try {
-        carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
-    } catch (e) {
-        carrinho = [];
-    }
-    if (typeof refreshBadges === 'function') {
-        refreshBadges();
-    }
+    if (typeof refreshBadges === 'function') refreshBadges();
+    atualizarContadores();
 }
-function atualizarContadores() {
-    if (window.atualizarContadores) {
-        window.atualizarContadores();
-    }
-    const contadorCarrinho = document.getElementById('contadorCarrinho');
-    if (contadorCarrinho) {
-        contadorCarrinho.textContent = carrinhoAtual.length;
-    }
-}
+/* consolidated atualizarContadores is defined earlier; duplicate removed */
 function formatarPreco(valor) {
     return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
