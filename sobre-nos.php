@@ -90,7 +90,7 @@ if (isset($_SESSION['usuID'])) {
                         <img src="assets/sobre-fotos/madu.jpeg" alt="msoumes">
                     </div>
                     <div class="member-info">
-                        <h3>msoumes</h3>
+                        <h3>Maria Eduarda</h3>
                         <p class="member-role">Banco de Dados</p>
                         <!-- <p class="member-description">Desenvolvedor full-stack apaixonado por tecnologia verde. Lidera o desenvolvimento da plataforma e inovações tecnológicas.</p> -->
                         <div class="member-socials">
@@ -117,10 +117,10 @@ if (isset($_SESSION['usuID'])) {
 
                 <div class="team-member">
                     <div class="member-photo">
-                        <img src="assets/sobre-fotos/dibilowas.jpg" alt="dibi">
+                        <img src="assets/sobre-fotos/dopelowas.jpg" alt="dibi">
                     </div>
                     <div class="member-info">
-                        <h3>dibilowas</h3>
+                        <h3>Vitor Hugo</h3>
                         <p class="member-role">Página Web</p>
                         <!-- <p class="member-description">Biólogo e consultor em sustentabilidade. Garante que todos os produtos atendam aos mais altos padrões ecológicos.</p> -->
                         <div class="member-socials">

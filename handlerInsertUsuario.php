@@ -38,9 +38,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
 
     if ($stmt->execute()) {
-        echo "<div class='alert alert-success'>Usuário cadastrado com sucesso! <a href='index.php'> Voltar. </a></div>";
+        header('Location: registro_sucesso.php');
+        exit;
     } else {
-        echo "<div class='alert alert-danger'>Erro ao cadastrar: " . implode(" | ", $stmt->errorInfo()) . "</div>";
+        // Em caso de erro, redireciona para a página de cadastro com uma mensagem simples
+        session_start();
+        $_SESSION['erroCadastro'] = "Erro ao cadastrar: " . implode(" | ", $stmt->errorInfo());
+        header('Location: cadastro.php');
+        exit;
     }
 }
 ?>

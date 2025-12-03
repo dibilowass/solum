@@ -55,6 +55,61 @@ if ($lojID) {
 }
 ?>
 
+<?php
+$require_db = false;
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/model/Avaliacao.php';
+
+if (isset($conn) && $conn instanceof PDO) {
+    $connection = $conn;
+} else {
+    $database = new Database();
+    $connection = $database->getConnection();
+}
+
+$avaliacaoModel = new Avaliacao($connection);
+$message = '';
+
+if (isset($_SESSION['flash_message'])){
+    $message = $_SESSION['flash_message'];
+    unset($_SESSION['flash_message']);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_avaliacao_loja'])) {
+    $usuID = $_SESSION['usuID'] ?? null;
+    if (!$usuID) {
+        $message = 'Você precisa estar logado para avaliar a loja.';
+    } else {
+        $nota = isset($_POST['avaNota']) ? intval($_POST['avaNota']) : null;
+        $comentario = trim($_POST['avaComentario'] ?? '');
+
+        if ($nota === null || $nota < 0 || $nota > 5) {
+            $message = 'Nota inválida. Escolha um valor entre 0 e 5.';
+        } elseif ($avaliacaoModel->hasUserReviewedLoja($usuID, $lojID)) {
+            $message = 'Você já avaliou esta loja.';
+        } else {
+            $avaliacaoModel->avaComentario = $comentario;
+            $avaliacaoModel->avaNota = $nota;
+            $avaliacaoModel->avaUsuID = $usuID;
+            $avaliacaoModel->avaProdID = null;
+            $avaliacaoModel->avaLojID = $lojID;
+
+            if ($avaliacaoModel->create()) {
+                $_SESSION['flash_message'] = 'Avaliação cadastrada com sucesso.';
+                header('Location: perfil-loja.php?lojID=' . $lojID);
+                exit;
+            } else {
+                $message = 'Erro ao cadastrar avaliação. Verifique os dados e tente novamente.';
+            }
+        }
+    }
+}
+
+$mediaLoja = $avaliacaoModel->averageByLoja($lojID);
+$avaliacoesLojaStmt = $avaliacaoModel->readByLoja($lojID);
+
+?>
+
 
 
 
@@ -72,7 +127,6 @@ if ($lojID) {
         </div>
         <div class="stats">
             <?php
-            // load Produto model and get counts
             require_once 'model/Produto.php';
             $produtoModel = new Produto($db->getConnection());
             $totalProdutos = 0;
@@ -85,6 +139,15 @@ if ($lojID) {
             }
             ?>
             <div>Produtos: <b><?= (int)$totalProdutos ?></b></div>
+            <div style="margin-top:8px;">
+                <?php
+                $mediaRounded = $mediaLoja !== null ? (int) round($mediaLoja) : 0;
+                for ($i=1;$i<=5;$i++){
+                    if ($i <= $mediaRounded) echo '<i class="bi bi-star-fill" style="color:#ffb400"></i>'; else echo '<i class="bi bi-star" style="color:#ffb400"></i>';
+                }
+                echo ' <span style="font-weight:600;">' . ($mediaLoja !== null ? number_format($mediaLoja,1) : '0.0') . '</span>';
+                ?>
+            </div>
         </div>
     </div>
   </div>
@@ -95,11 +158,10 @@ if ($lojID) {
         <a href="#" class="tab-link" data-tab="todos">Todos os produtos</a>
     </div>
 
-  <!-- CUPOM -->
-    <div class="cupom">
+    <!-- <div class="cupom">
         <b>R$0,50 OFF</b> nas compras acima de R$50  
         <button style="float:right; background:#ff5722; color:white; border:none; padding:5px 12px; border-radius:0;">Ativar</button>
-    </div>
+    </div> -->
 
     <!-- PRODUTOS -->
     <h3 id="section-title">Destaques</h3>
@@ -159,6 +221,79 @@ if ($lojID) {
         });
     </script>
 
-</div>
+    </div>
+
+    <!-- Container de avaliações da loja -->
+    <div class="container-avaliacoes" style="margin-top:24px;">
+      <div class="avaliacoes">
+        <h4>Avaliações da loja</h4>
+        <?php if (!empty($message)): ?>
+            <div class="avaliacao-message"><?php echo htmlspecialchars($message); ?></div>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['usuID'])): ?>
+            <?php if ($avaliacaoModel->hasUserReviewedLoja($_SESSION['usuID'], $lojID)): ?>
+                <p class="avaliacao-message">Você já avaliou esta loja.</p>
+            <?php else: ?>
+                <form method="post" class="avaliacao-form">
+                    <div class="form-row">
+                        <label for="avaNota">Nota</label>
+                        <select name="avaNota" id="avaNota" required>
+                            <?php for ($s=0;$s<=5;$s++): ?>
+                                <option value="<?php echo $s; ?>"><?php echo $s; ?></option>
+                            <?php endfor; ?>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="avaComentario">Comentário</label>
+                        <textarea name="avaComentario" id="avaComentario" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" name="submit_avaliacao_loja" class="btn btn-success">Enviar avaliação</button>
+                    </div>
+                </form>
+            <?php endif; ?>
+        <?php else: ?>
+            <p><a href="login.php">Faça login</a> para enviar uma avaliação.</p>
+        <?php endif; ?>
+
+        <div class="avaliacao-list">
+            <?php
+            $avaliacoesLoja = $avaliacoesLojaStmt->fetchAll(PDO::FETCH_ASSOC);
+            if (!$avaliacoesLoja) {
+                echo '<p>Nenhuma avaliação ainda.</p>';
+            } else {
+                foreach ($avaliacoesLoja as $av) {
+                    $nota = intval($av['avaNota']);
+                    echo '<div class="avaliacao-item">';
+                    echo '<div class="avaliacao-usuario">' . htmlspecialchars($av['usuarioNome'] ?? 'Usuário') . '<span class="avaliacao-stars"> ';
+                    for ($i=1;$i<=5;$i++) {
+                        if ($i <= $nota) echo '<i class="bi bi-star-fill"></i>'; else echo '<i class="bi bi-star"></i>';
+                    }
+                    echo '</span>';
+
+                    if (isset($_SESSION['usuID']) && (int)$_SESSION['usuID'] === (int)$av['avaUsuID']) {
+                        echo ' <form method="post" action="handlerDeleteAvaliacao.php" style="display:inline; margin-left:12px;" onsubmit="return confirm(\'Excluir avaliação?\');">';
+                        echo '<input type="hidden" name="avaID" value="' . intval($av['avaID']) . '">';
+                        echo '<input type="hidden" name="lojID" value="' . intval($lojID) . '">';
+                        echo '<button type="submit" class="btn-delete">Excluir</button>';
+                        echo '</form>';
+                    }
+
+                    echo '</div>';
+                    if (!empty($av['avaComentario'])) {
+                        echo '<div class="avaliacao-text">' . nl2br(htmlspecialchars($av['avaComentario'])) . '</div>';
+                    }
+                    if (!empty($av['avaDataAvaliacao'])) {
+                        echo '<div class="avaliacao-data">' . htmlspecialchars($av['avaDataAvaliacao']) . '</div>';
+                    }
+                    echo '</div>';
+                }
+            }
+            ?>
+        </div>
+
+      </div>
+    </div>
 
 <?php require_once("./utils/footer.php") ?>

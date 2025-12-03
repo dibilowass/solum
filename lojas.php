@@ -25,26 +25,22 @@ if (isset($_SESSION['usuID'])) {
 function generateStars($rating)
 {
   $stars = '';
-  $fullStars = floor($rating);
-  $hasHalfStar = ($rating - $fullStars) >= 0.5;
-
-  for ($i = 0; $i < $fullStars; $i++) {
-    $stars .= '<i class="fas fa-star"></i>';
+  $rounded = $rating !== null ? (int) round($rating) : 0;
+  for ($i = 1; $i <= 5; $i++) {
+    if ($i <= $rounded) $stars .= '<i class="bi bi-star-fill" style="color:#ffb400"></i>'; else $stars .= '<i class="bi bi-star" style="color:#ffb400"></i>';
   }
-
-  if ($hasHalfStar) {
-    $stars .= '<i class="fas fa-star-half-alt"></i>';
-    $fullStars++;
-  }
-
-  for ($i = $fullStars; $i < 5; $i++) {
-    $stars .= '<i class="far fa-star"></i>';
-  }
-
   return $stars;
 }
 ?>
 <?php require_once("handlerSelectLojas.php") ?>
+<?php
+// carregar Avaliacao para médias de lojas
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/model/Avaliacao.php';
+$database = new Database();
+$db = $database->getConnection();
+$avaliacaoModel = new Avaliacao($db);
+?>
 
 
 <div class="containerLojas">
@@ -88,9 +84,9 @@ function generateStars($rating)
       
       <div class="store-rating">
         <div class="stars">
-          <?= generateStars(0)  ?>
+          <?php $avg = $avaliacaoModel->averageByLoja($loja['lojID']); echo generateStars($avg); ?>
         </div>
-        <span class="rating-text">0.0/5</span>
+        <span class="rating-text"><?php echo $avg !== null ? number_format($avg,1) : '0.0'; ?>/5</span>
       </div>
 
       <div class="store-stats">
