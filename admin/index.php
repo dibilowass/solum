@@ -54,31 +54,31 @@ try {
     <!-- Main Content -->
     <div class="main-content" style="flex: 1;">
         <div class="page-header mb-20">
-            <h1>📊 Dashboard</h1>
+            <h1> Dashboard</h1>
             <p>Bem-vindo ao painel administrativo do Solum</p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card pending">
-                <div class="stat-icon">📋</div>
+                <div class="stat-icon"></div>
                 <div class="stat-value"><?php echo (int)$pendingCount; ?></div>
                 <div class="stat-label">Solicitações Pendentes</div>
             </div>
 
             <div class="stat-card primary">
-                <div class="stat-icon">👥</div>
+                <div class="stat-icon"></div>
                 <div class="stat-value"><?php echo (int)$userCount; ?></div>
                 <div class="stat-label">Usuários Totais</div>
             </div>
 
             <div class="stat-card success">
-                <div class="stat-icon">🏪</div>
+                <div class="stat-icon"></div>
                 <div class="stat-value"><?php echo (int)$storeCount; ?></div>
                 <div class="stat-label">Lojas Ativas</div>
             </div>
 
             <div class="stat-card primary">
-                <div class="stat-icon">📦</div>
+                <div class="stat-icon"></div>
                 <div class="stat-value"><?php echo (int)$productCount; ?></div>
                 <div class="stat-label">Produtos Totais</div>
             </div>
@@ -86,7 +86,7 @@ try {
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px;">
             <div class="table-container">
-                <h5 style="padding: 20px; border-bottom: 1px solid var(--border-color); margin: 0; font-weight: 600;">⚡ Ações Rápidas</h5>
+                <h5 style="padding: 20px; border-bottom: 1px solid var(--border-color); margin: 0; font-weight: 600;"> Ações Rápidas</h5>
                 <div style="padding: 20px;">
                     <a href="requests.php" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">Revisar Solicitações</a>
                     <a href="stores.php" class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;">Gerenciar Lojas</a>
