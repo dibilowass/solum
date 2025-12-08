@@ -33,29 +33,18 @@
   </style>
 
 
-<!-- icon favoritos -->
+<!-- icon sobre nós -->
   <div class="navlink">
-
-    <div  class="icon-fav" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
-      aria-controls="offcanvasScrolling">
-      <span class="icone"> <i class="bi bi-suit-heart azul" style="font-size: 1.7rem;"></i> </span>
-    </div>
-
-   
-  </div>
-
-
-
-  <!-- icon carrinho -->
-  <div class="navlink">
-    <a href="carrinho.php" style="text-decoration:none;"><i class="bi bi-bag azul" style="font-size: 1.7rem;"> </i> <span id="contadorCarrinho" class="badge-contador" style="position:relative; top:-12px; left:-6px; background:#ff6b00; color:white; padding:2px 6px; border-radius:0; font-size:12px; text-decoration:none;  font-family: 'Zain';
-    font-style: normal;
-    font-weight: 400;">0</span></a>
+    <a href="sobre-nos.php" style="text-decoration:none; display: flex; align-items: center; justify-content: center;">
+      <span class="icone" title="Sobre Nós" style="display: flex; align-items: center; justify-content: center;">
+        <i class="bi bi-question-circle azul" style="font-size: 1.7rem;"></i>
+      </span>
+    </a>
   </div>
 
   <!-- icon conta -->
   <div class="navlink">
-    <div type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+    <div class="login-menu-trigger" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
       <span class="icone"> 
         <i class="bi bi-person-add"></i> 
       </span>
@@ -64,44 +53,156 @@
         <h7 class="txt-welcome" style="margin: 0; font-weight: 700;">Entre ou Cadastre-se</h7>
       </div>
     </div>
-
   </div>
 
 </div>
 
-<div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Favoritos</h5>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-  </div>
-  <div class="offcanvas-body">
-    <div id="favoritosContainer">
-      <p>Você ainda não adicionou produtos aos favoritos.</p>
+<!-- Login Modal -->
+<div class="login-modal" id="loginModal">
+  <div class="login-modal-content">
+    <button class="login-modal-close" type="button">&times;</button>
+    
+    <h2 class="login-modal-title">Entrar na Conta</h2>
+    <div class="login-modal-divider"></div>
+
+    <form action="login.php" method="post" class="login-modal-form">
+      <div class="login-form-group">
+        <label for="email" class="login-form-label">E-mail</label>
+        <input type="email" id="email" name="email" class="login-form-input" required>
+      </div>
+
+      <div class="login-form-group">
+        <label for="senha" class="login-form-label">Senha</label>
+        <div class="login-password-wrapper">
+          <input type="password" id="senha" name="senha" class="login-form-input" required>
+          <button type="button" class="login-password-toggle" data-toggle="false">
+            <i class="bi bi-eye-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="login-submit-btn">
+        <i class="bi bi-box-arrow-in-right"></i> Entrar
+      </button>
+    </form>
+
+    <div class="login-modal-divider"></div>
+
+    <div class="login-modal-footer">
+      <span>Ainda não tem conta?</span>
+      <a href="cadastro.php" class="login-register-link">Cadastre-se aqui</a>
     </div>
   </div>
 </div>
 
-<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-  <div class="offcanvas-header cinza">
-    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Entrar na conta</h5>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-  </div>
-  <div class="offcanvas-body cinza">
-    <div>
-      <form action="login.php" method="post">
-        <label>E-mail</label><br>
-        <input class="cadastro-caixa" type="email" name="email" required><br><br>
-        <label>Senha</label><br>
-        <input class="cadastro-caixa" type="password" name="senha" required><br><br>
-        <h5> Não possui uma conta? <a href="cadastro.php">Crie uma aqui!</a></h5>
-        <button type="submit" value="Entrar" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Entrar </button>
-      </form>
-      <hr>
+<!-- Login Modal Backdrop -->
+<div class="login-modal-backdrop" id="loginModalBackdrop"></div>
+
+<!-- Register Modal -->
+<div class="register-modal" id="registerModal">
+  <div class="register-modal-content">
+    <button class="register-modal-close" type="button">&times;</button>
+    
+    <h2 class="register-modal-title">Criar Conta</h2>
+    <div class="register-modal-divider"></div>
+
+    <form action="handlerInsertUsuario.php" method="POST" class="register-modal-form">
+      <div class="register-form-row">
+        <div class="register-form-group">
+          <label for="reg-nome" class="register-form-label">Nome</label>
+          <input type="text" id="reg-nome" name="nome" class="register-form-input" required>
+        </div>
+
+        <div class="register-form-group">
+          <label for="reg-email" class="register-form-label">E-mail</label>
+          <input type="email" id="reg-email" name="email" class="register-form-input" required>
+        </div>
+      </div>
+
+      <div class="register-form-row">
+        <div class="register-form-group">
+          <label for="reg-senha" class="register-form-label">Senha</label>
+          <div class="register-password-wrapper">
+            <input type="password" id="reg-senha" name="senha" class="register-form-input" required>
+            <button type="button" class="register-password-toggle" data-toggle="false">
+              <i class="bi bi-eye-fill"></i>
+            </button>
+          </div>
+          <small class="register-form-hint">Sua senha deve ter entre 8 e 20 caracteres.</small>
+        </div>
+
+        <div class="register-form-group">
+          <label for="reg-cidade" class="register-form-label">Cidade</label>
+          <select name="cidade" id="reg-cidade" class="register-form-select" required>
+            <option selected>Escolha...</option>
+            <?php require_once("handlerSelectCidade.php"); ?>
+            <?php
+            if($num > 0){
+                while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
+                    extract($row);
+                    echo "<option>{$cidNome}</option>";
+                }
+            }
+            else{
+                echo "<option>Nenhuma opção foi encontrada</option>";
+            }
+            ?>
+          </select>
+        </div>
+      </div>
+
+      <div class="register-form-row">
+        <div class="register-form-group">
+          <label for="reg-cep" class="register-form-label">CEP</label>
+          <input type="text" id="reg-cep" name="cep" class="register-form-input" required>
+        </div>
+
+        <div class="register-form-group">
+          <label for="reg-telefone" class="register-form-label">Telefone</label>
+          <input type="number" id="reg-telefone" name="telefone" class="register-form-input" required>
+        </div>
+      </div>
+
+      <div class="register-form-group register-form-checkbox">
+        <label class="register-checkbox-label">
+          <input type="checkbox" name="privacidade" required>
+          <span>Ao utilizar este site, você concorda com a Política de Privacidade.</span>
+        </label>
+        <small class="register-form-hint">Não utilize seus dados reais.</small>
+      </div>
+
+      <button type="submit" class="register-submit-btn">Criar conta</button>
+    </form>
+
+    <div class="register-modal-divider"></div>
+
+    <div class="register-modal-footer">
+      <span>Já possui conta?</span>
+      <a href="#" class="register-login-link" data-action="switch-to-login">Entrar aqui</a>
     </div>
   </div>
 </div>
 
+<!-- Register Modal Backdrop -->
+<div class="register-modal-backdrop" id="registerModalBackdrop"></div>
+
+<!-- Success Modal -->
+<div class="success-modal" id="successModal">
+  <div class="success-modal-content">
+    <div class="success-modal-icon">
+      <i class="bi bi-check-circle"></i>
+    </div>
+    
+    <h2 class="success-modal-title">Cadastro concluído</h2>
+    
+    <p class="success-modal-message">Seu cadastro foi realizado com sucesso!</p>
+    
+    <button class="success-modal-btn" id="successModalBtn">Quero vender</button>
+  </div>
 </div>
+
+<!-- Success Modal Backdrop -->
+<div class="success-modal-backdrop" id="successModalBackdrop"></div>
 
 
 
@@ -167,25 +268,59 @@
     <span>Home</span>
   </a>
 
-  <button class="mobile-nav-item" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling" title="Favoritos">
-    <i class="bi bi-suit-heart-fill"></i>
-    <span>Favoritos</span>
-  </button>
-
+  <!-- Categorias -->
   <a href="explorar-produtos.php" class="mobile-nav-item" title="Categorias">
     <i class="bi bi-grid-3x3-gap-fill"></i>
     <span>Categorias</span>
   </a>
 
-  <a href="carrinho.php" class="mobile-nav-item" title="Carrinho">
-    <i class="bi bi-bag-fill"></i>
-    <span id="mobile-cart-badge" class="mobile-cart-badge" style="display:none;">0</span>
+  <!-- Lojas -->
+  <a href="lojas.php" class="mobile-nav-item" title="Lojas">
+    <i class="bi bi-shop"></i>
+    <span>Lojas</span>
   </a>
 
-  <button class="mobile-nav-item" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" title="Entrar">
+  <!-- Vender -->
+  <a href="vender.php" class="mobile-nav-item" title="Vender">
+    <i class="bi bi-tag"></i>
+    <span>Vender</span>
+  </a>
+
+  <!-- Entrar/Cadastrar -->
+  <button class="mobile-nav-item login-menu-trigger" title="Entrar">
     <i class="bi bi-person-plus-fill"></i>
     <span>Entrar</span>
   </button>
+</div>
+
+<!-- Mobile-only Login Modal (bottom sheet) -->
+<div id="mobileLoginModal" class="mobile-login-modal" aria-hidden="true">
+  <div class="mobile-login-modal-backdrop" id="mobileLoginModalBackdrop"></div>
+  <div class="mobile-login-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileLoginTitle">
+    <div class="mobile-login-header">
+      <div class="mobile-login-title" id="mobileLoginTitle">Entrar</div>
+      <button class="mobile-login-close" aria-label="Fechar">&times;</button>
+    </div>
+
+    <form action="login.php" method="post" class="mobile-login-form">
+      <div class="form-group">
+        <label for="mobile-email">E-mail</label>
+        <input id="mobile-email" name="email" type="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile-senha">Senha</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="mobile-senha" name="senha" type="password" required style="flex:1;">
+          <button type="button" class="mobile-password-toggle" aria-pressed="false" style="background:transparent;border:none;font-size:1.1rem;">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="mobile-login-submit">Entrar</button>
+    </form>
+
+    <div class="mobile-login-alt">Ainda não tem conta? <a href="cadastro.php">Cadastre-se</a></div>
+  </div>
 </div>
 
 <script>
@@ -193,3 +328,6 @@
     syncCartCounter();
   }
 </script>
+
+<link rel="stylesheet" href="css/mobile-login-modal.css">
+<script src="js/mobile-login-modal.js" defer></script>

@@ -69,9 +69,9 @@ class Avaliacao{
         return $row ? (float)$row['media'] : null;
     }
 
-    // Ler avaliações para uma loja
+    // Ler avaliações para uma loja (inclui informações do produto quando houver)
     public function readByLoja($lojID){
-        $query = "SELECT a.*, u.usuNome AS usuarioNome \n                  FROM " . $this->table_name . " a \n                  LEFT JOIN usuarios u ON a.avaUsuID = u.usuID \n                  WHERE a.avaLojID = :lojID \n                  ORDER BY a.avaDataAvaliacao DESC";
+        $query = "SELECT a.*, u.usuNome AS usuarioNome, p.proID AS produtoID, p.proNome AS produtoNome \n                  FROM " . $this->table_name . " a \n                  LEFT JOIN usuarios u ON a.avaUsuID = u.usuID \n                  LEFT JOIN produtos p ON a.avaProdID = p.proID \n                  WHERE a.avaLojID = :lojID \n                  ORDER BY a.avaDataAvaliacao DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':lojID', $lojID, PDO::PARAM_INT);
         $stmt->execute();

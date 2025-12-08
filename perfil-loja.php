@@ -272,6 +272,13 @@ $avaliacoesLojaStmt = $avaliacaoModel->readByLoja($lojID);
                     }
                     echo '</span>';
 
+                    // Se a avaliação estiver vinculada a um produto, mostra o nome com link para o produto
+                    if (!empty($av['produtoID'])) {
+                        $prodId = intval($av['produtoID']);
+                        $prodNome = htmlspecialchars($av['produtoNome'] ?? 'Produto');
+                        echo ' <div class="avaliacao-produto" style="display:inline-block; margin-left:8px;"><a href="produto.php?proID=' . $prodId . '">' . $prodNome . '</a></div>';
+                    }
+
                     if (isset($_SESSION['usuID']) && (int)$_SESSION['usuID'] === (int)$av['avaUsuID']) {
                         echo ' <form method="post" action="handlerDeleteAvaliacao.php" style="display:inline; margin-left:12px;" onsubmit="return confirm(\'Excluir avaliação?\');">';
                         echo '<input type="hidden" name="avaID" value="' . intval($av['avaID']) . '">';

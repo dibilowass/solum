@@ -6,6 +6,8 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+session_start();
+
 require_once "config/db.php";
 require_once "model/Usuario.php";
 
@@ -38,13 +40,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
 
     if ($stmt->execute()) {
-        header('Location: registro_sucesso.php');
+        $_SESSION['cadastroSucesso'] = true;
+        setcookie('cadastroSucesso', 'true', 0, '/');
+        header('Location: index.php');
         exit;
     } else {
         // Em caso de erro, redireciona para a página de cadastro com uma mensagem simples
-        session_start();
         $_SESSION['erroCadastro'] = "Erro ao cadastrar: " . implode(" | ", $stmt->errorInfo());
-        header('Location: cadastro.php');
+        header('Location: index.php');
         exit;
     }
 }
