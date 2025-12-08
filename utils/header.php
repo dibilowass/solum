@@ -128,6 +128,205 @@
     <!-- Mobile Navigation Script -->
     <script src="js/mobile-nav.js"></script>
 
+    <!-- Account Dropdown Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const accountTrigger = document.querySelector('.account-menu-trigger');
+            const accountDropdown = document.querySelector('.account-dropdown');
 
+            if (accountTrigger && accountDropdown) {
+                // Toggle dropdown ao clicar
+                accountTrigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    accountDropdown.classList.toggle('active');
+                });
 
+                // Fechar dropdown ao clicar fora
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.account-menu-trigger') && !e.target.closest('.account-dropdown')) {
+                        accountDropdown.classList.remove('active');
+                    }
+                });
 
+                // Fechar dropdown ao clicar em um item
+                const dropdownItems = accountDropdown.querySelectorAll('.account-dropdown-item');
+                dropdownItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        accountDropdown.classList.remove('active');
+                    });
+                });
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginTrigger = document.querySelector('.login-menu-trigger');
+            const loginModal = document.getElementById('loginModal');
+            const loginModalBackdrop = document.getElementById('loginModalBackdrop');
+            const loginModalClose = document.querySelector('.login-modal-close');
+            const passwordToggle = document.querySelector('.login-password-toggle');
+            const passwordInput = document.getElementById('senha');
+            const registerModal = document.getElementById('registerModal');
+            const registerModalBackdrop = document.getElementById('registerModalBackdrop');
+            const registerModalClose = document.querySelector('.register-modal-close');
+            const registerPasswordToggle = document.querySelector('.register-password-toggle');
+            const registerPasswordInput = document.getElementById('reg-senha');
+            const registerLoginLink = document.querySelector('.register-login-link');
+            const loginRegisterLink = document.querySelector('.login-register-link');
+
+            function openLoginModal() {
+                loginModal.classList.add('active');
+                loginModalBackdrop.classList.add('active');
+                registerModal.classList.remove('active');
+                registerModalBackdrop.classList.remove('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function openRegisterModal() {
+                registerModal.classList.add('active');
+                registerModalBackdrop.classList.add('active');
+                loginModal.classList.remove('active');
+                loginModalBackdrop.classList.remove('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeAllModals() {
+                loginModal.classList.remove('active');
+                loginModalBackdrop.classList.remove('active');
+                registerModal.classList.remove('active');
+                registerModalBackdrop.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Abrir login modal ao clicar no ícone
+            if (loginTrigger) {
+                loginTrigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    openLoginModal();
+                });
+            }
+
+            // Fechar login modal ao clicar no X
+            if (loginModalClose) {
+                loginModalClose.addEventListener('click', closeAllModals);
+            }
+
+            // Fechar ao clicar no backdrop de login
+            if (loginModalBackdrop) {
+                loginModalBackdrop.addEventListener('click', function(e) {
+                    if (e.target === loginModalBackdrop) {
+                        closeAllModals();
+                    }
+                });
+            }
+
+            // Switch para registro ao clicar em "Cadastre-se aqui"
+            if (loginRegisterLink) {
+                loginRegisterLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openRegisterModal();
+                });
+            }
+
+            // Fechar registro modal ao clicar no X
+            if (registerModalClose) {
+                registerModalClose.addEventListener('click', closeAllModals);
+            }
+
+            // Fechar ao clicar no backdrop de registro
+            if (registerModalBackdrop) {
+                registerModalBackdrop.addEventListener('click', function(e) {
+                    if (e.target === registerModalBackdrop) {
+                        closeAllModals();
+                    }
+                });
+            }
+
+            // Switch para login ao clicar em "Entrar aqui"
+            if (registerLoginLink) {
+                registerLoginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openLoginModal();
+                });
+            }
+
+            // Toggle visibilidade da senha de login
+            if (passwordToggle && passwordInput) {
+                passwordToggle.addEventListener('click', function() {
+                    const isPassword = passwordInput.type === 'password';
+                    passwordInput.type = isPassword ? 'text' : 'password';
+                    const icon = passwordToggle.querySelector('i');
+                    icon.classList.toggle('bi-eye-fill');
+                    icon.classList.toggle('bi-eye-slash-fill');
+                });
+            }
+
+            // Toggle visibilidade da senha de registro
+            if (registerPasswordToggle && registerPasswordInput) {
+                registerPasswordToggle.addEventListener('click', function() {
+                    const isPassword = registerPasswordInput.type === 'password';
+                    registerPasswordInput.type = isPassword ? 'text' : 'password';
+                    const icon = registerPasswordToggle.querySelector('i');
+                    icon.classList.toggle('bi-eye-fill');
+                    icon.classList.toggle('bi-eye-slash-fill');
+                });
+            }
+
+            // Fechar modais ao pressionar ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+
+            // Verificar se há sucesso de cadastro
+            if (document.cookie.includes('cadastroSucesso=true')) {
+                // Remove a flag de sucesso do cookie
+                document.cookie = 'cadastroSucesso=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                
+                // Abre o modal de sucesso
+                const successModal = document.getElementById('successModal');
+                const successModalBackdrop = document.getElementById('successModalBackdrop');
+                const successModalBtn = document.getElementById('successModalBtn');
+                
+                function closeSuccessModal() {
+                    if (successModal && successModalBackdrop) {
+                        successModal.classList.remove('active');
+                        successModalBackdrop.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+                
+                if (successModal && successModalBackdrop) {
+                    setTimeout(function() {
+                        successModal.classList.add('active');
+                        successModalBackdrop.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                        
+                        // Botão "Quero vender" redireciona para vender.php
+                        if (successModalBtn) {
+                            successModalBtn.addEventListener('click', function() {
+                                window.location.href = 'pag-vender.php';
+                            });
+                        }
+                        
+                        // Fechar ao clicar no backdrop
+                        successModalBackdrop.addEventListener('click', closeSuccessModal);
+                        
+                        // Fechar ao pressionar ESC
+                        const handleEsc = function(e) {
+                            if (e.key === 'Escape') {
+                                closeSuccessModal();
+                                document.removeEventListener('keydown', handleEsc);
+                            }
+                        };
+                        document.addEventListener('keydown', handleEsc);
+                    }, 300);
+                }
+            }
+        });
+    </script>
+</head>
+<body>

@@ -1,0 +1,86 @@
+/* Mobile-only login modal styles */
+@media (max-width: 768px) {
+  .mobile-login-modal {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 2000;
+  }
+
+  .mobile-login-modal.show {
+    display: flex;
+  }
+
+  .mobile-login-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    transition: opacity .18s ease-in-out;
+    pointer-events: none;
+  }
+
+  .mobile-login-modal.show .mobile-login-modal-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-login-sheet {
+    width: 100%;
+    max-height: 90vh;
+    background: #fff;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 -6px 30px rgba(0,0,0,0.2);
+    transform: translateY(30px);
+    transition: transform .18s ease-in-out;
+  }
+
+  .mobile-login-modal.show .mobile-login-sheet {
+    transform: translateY(0);
+  }
+
+  .mobile-login-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .mobile-login-title { font-size: 1.05rem; font-weight: 700; }
+
+  .mobile-login-close {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .mobile-login-form .form-group { margin-bottom: 10px; }
+  .mobile-login-form label { display:block; font-size: .85rem; margin-bottom:6px; }
+  .mobile-login-form input[type="email"], .mobile-login-form input[type="password"] {
+    width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:6px;
+    font-size: .95rem;
+  }
+
+  .mobile-login-submit {
+    display: inline-flex; gap:8px; align-items:center; justify-content:center;
+    width:100%; padding:10px 12px; margin-top:8px; background:#2b7a4b; color:#fff; border-radius:8px; border:none; font-weight:700;
+  }
+
+  .mobile-login-alt { margin-top:10px; text-align:center; font-size:.9rem; }
+  .mobile-login-alt a { color:#2b7a4b; font-weight:600; text-decoration:none; }
+}
+
+/* Ensure desktop unaffected */
+@media (min-width: 769px) {
+  .mobile-login-modal, .mobile-login-modal-backdrop { display: none !important; }
+}
