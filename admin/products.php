@@ -66,7 +66,7 @@ try {
                             <tr>
                                 <td>
                                     <?php if (!empty($p['proFoto'])): ?>
-                                        <img src="../<?php echo htmlspecialchars($p['proFoto']); ?>" alt="Produto">
+                                        <img src="<?php echo htmlspecialchars($p['proFoto']); ?>" alt="Produto">
                                     <?php else: ?>
                                         <span class="text-muted">-</span>
                                     <?php endif; ?>

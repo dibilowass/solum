@@ -200,7 +200,9 @@ $avaliacoesStmt = $avaliacao->readByProduct($proID);
         if (!$avaliacoes) {
             echo '<p>Nenhuma avaliação ainda.</p>';
         } else {
-            foreach ($avaliacoes as $av) {
+            // Mostrar apenas as últimas 3 avaliações
+            $avaliacoes_limitadas = array_slice($avaliacoes, 0, 3);
+            foreach ($avaliacoes_limitadas as $av) {
                 $nota = intval($av['avaNota']);
                 echo '<div class="avaliacao-item">';
                 echo '<div class="avaliacao-usuario">' . htmlspecialchars($av['usuarioNome'] ?? 'Usuário') . '<span class="avaliacao-stars"> ';
@@ -227,8 +229,67 @@ $avaliacoesStmt = $avaliacao->readByProduct($proID);
                 }
                 echo '</div>';
             }
+            
+            // Mostrar botão "Ver todas as avaliações" se houver mais de 3
+            if (count($avaliacoes) > 3) {
+                echo '<button class="btn-ver-todas-avaliacoes" onclick="abrirModalAvaliacoes()">Ver todas as avaliações (' . count($avaliacoes) . ')</button>';
+            }
         }
         ?>
+    </div>
+    
+    <!-- Modal para todas as avaliações com filtro -->
+    <div id="modalAvaliacoes" class="modal-avaliacoes">
+        <div class="modal-avaliacoes-conteudo">
+            <div class="modal-avaliacoes-header">
+                <h3>Todas as avaliações</h3>
+                <button class="modal-avaliacoes-fechar" onclick="fecharModalAvaliacoes()">&times;</button>
+            </div>
+            
+            <div class="modal-avaliacoes-filtro">
+                <label>Filtrar por estrelas:</label>
+                <div class="filtro-estrelas">
+                    <button class="filtro-btn filtro-ativo" onclick="filtrarAvaliacoes(0)">Todas</button>
+                    <button class="filtro-btn" onclick="filtrarAvaliacoes(5)">★★★★★ (5)</button>
+                    <button class="filtro-btn" onclick="filtrarAvaliacoes(4)">★★★★☆ (4)</button>
+                    <button class="filtro-btn" onclick="filtrarAvaliacoes(3)">★★★☆☆ (3)</button>
+                    <button class="filtro-btn" onclick="filtrarAvaliacoes(2)">★★☆☆☆ (2)</button>
+                    <button class="filtro-btn" onclick="filtrarAvaliacoes(1)">★☆☆☆☆ (1)</button>
+                </div>
+            </div>
+            
+            <div class="modal-avaliacoes-lista">
+                <?php
+                foreach ($avaliacoes as $av) {
+                    $nota = intval($av['avaNota']);
+                    echo '<div class="avaliacao-item-modal" data-nota="' . $nota . '">';
+                    echo '<div class="avaliacao-usuario">' . htmlspecialchars($av['usuarioNome'] ?? 'Usuário') . '<span class="avaliacao-stars"> ';
+                    for ($i=1;$i<=5;$i++) {
+                        if ($i <= $nota) echo '<i class="bi bi-star-fill"></i>'; else echo '<i class="bi bi-star"></i>';
+                    }
+                    echo '</span>';
+
+                    // botão de excluir para o autor
+                    if (isset($_SESSION['usuID']) && (int)$_SESSION['usuID'] === (int)$av['avaUsuID']) {
+                        echo ' <form method="post" action="handlerDeleteAvaliacao.php" style="display:inline; margin-left:12px;" onsubmit="return confirm(\'Excluir avaliação?\');">';
+                        echo '<input type="hidden" name="avaID" value="' . intval($av['avaID']) . '">';
+                        echo '<input type="hidden" name="proID" value="' . intval($proID) . '">';
+                        echo '<button type="submit" class="btn-delete">Excluir</button>';
+                        echo '</form>';
+                    }
+
+                    echo '</div>';
+                    if (!empty($av['avaComentario'])) {
+                        echo '<div class="avaliacao-text">' . nl2br(htmlspecialchars($av['avaComentario'])) . '</div>';
+                    }
+                    if (!empty($av['avaDataAvaliacao'])) {
+                        echo '<div class="avaliacao-data">' . htmlspecialchars($av['avaDataAvaliacao']) . '</div>';
+                    }
+                    echo '</div>';
+                }
+                ?>
+            </div>
+        </div>
     </div>
   </div>
 </div>
@@ -273,6 +334,44 @@ document.getElementById('addCarrinho').addEventListener('click', function () {
     // Atualiza badges (se a função estiver definida em carrinho.js)
     if (typeof window.refreshBadges === 'function') {
         window.refreshBadges();
+    }
+});
+
+// Funções para o modal de avaliações
+function abrirModalAvaliacoes() {
+    document.getElementById('modalAvaliacoes').style.display = 'flex';
+}
+
+function fecharModalAvaliacoes() {
+    document.getElementById('modalAvaliacoes').style.display = 'none';
+}
+
+let filtroAtual = 0;
+
+function filtrarAvaliacoes(nota) {
+    filtroAtual = nota;
+    
+    // Atualizar botões de filtro
+    const botoesFiltro = document.querySelectorAll('.filtro-btn');
+    botoesFiltro.forEach(btn => btn.classList.remove('filtro-ativo'));
+    event.target.classList.add('filtro-ativo');
+    
+    // Mostrar/ocultar avaliações
+    const avaliacoesItems = document.querySelectorAll('.avaliacao-item-modal');
+    avaliacoesItems.forEach(item => {
+        if (nota === 0 || parseInt(item.getAttribute('data-nota')) === nota) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Fechar modal ao clicar fora dele
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('modalAvaliacoes');
+    if (event.target === modal) {
+        fecharModalAvaliacoes();
     }
 });
 </script>

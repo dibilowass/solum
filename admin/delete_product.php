@@ -13,6 +13,12 @@ $database = new Database();
 $conn = $database->getConnection();
 
 try {
+    // Deletar avaliações do produto primeiro
+    $stmt0 = $conn->prepare('DELETE FROM avaliacoes WHERE avaProdID = :id');
+    $stmt0->bindParam(':id', $id, PDO::PARAM_INT);
+    $stmt0->execute();
+
+    // Depois deletar o produto
     $stmt = $conn->prepare('DELETE FROM produtos WHERE proID = :id');
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();

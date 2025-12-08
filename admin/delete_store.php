@@ -13,12 +13,18 @@ $database = new Database();
 $conn = $database->getConnection();
 
 try {
-    // Primeiro, deletar todos os produtos associados a essa loja
+    // Ordem de delete em cascata para respeitar foreign keys:
+    // 1. Deletar avaliações dos produtos dessa loja
+    $stmt0 = $conn->prepare('DELETE FROM avaliacoes WHERE avaProdID IN (SELECT proID FROM produtos WHERE proLojaID = :id)');
+    $stmt0->bindParam(':id', $id, PDO::PARAM_INT);
+    $stmt0->execute();
+
+    // 2. Deletar todos os produtos associados a essa loja
     $stmt1 = $conn->prepare('DELETE FROM produtos WHERE proLojaID = :id');
     $stmt1->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt1->execute();
 
-    // Depois, deletar a loja
+    // 3. Deletar a loja
     $stmt2 = $conn->prepare('DELETE FROM lojas WHERE lojID = :id');
     $stmt2->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt2->execute();

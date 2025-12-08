@@ -21,7 +21,7 @@ class Loja{
     }
 
     public function readAll(){
-        $query = "SELECT * FROM " . $this->table_name;
+        $query = "SELECT *, (SELECT COUNT(*) FROM produtos p WHERE p.proLojaID = lojas.lojID) AS product_count FROM " . $this->table_name . " ORDER BY lojID DESC";
         $stmt = $this->conn->prepare($query);
         $stmt -> execute();
         return $stmt;

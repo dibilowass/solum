@@ -117,7 +117,7 @@ $avaliacoesLojaStmt = $avaliacaoModel->readByLoja($lojID);
 
   <!-- HEADER -->
   <div class="header-loja">
-    <img src="<?= $loja['lojLogo'] ? 'assets/lojas/' . htmlspecialchars($loja['lojLogo']) : 'assets/imagens/placeholder-loja.png' ?>" alt="<?= htmlspecialchars($lojNome) ?>">
+    <img src="<?= $loja['lojLogo'] ? htmlspecialchars($loja['lojLogo']) : 'assets/imagens/placeholder-loja.png' ?>" alt="<?= htmlspecialchars($lojNome) ?>">
     <div class="info-loja">
         <h1><?= htmlspecialchars($lojNome) ?></h1>
         <p><?= htmlspecialchars($loja['lojDescricao']) ?></p>

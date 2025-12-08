@@ -247,6 +247,152 @@ border: 1px solid #304269;
   background-color: white;
 } */
 
+/* Botão Ver Todas as Avaliações */
+.btn-ver-todas-avaliacoes {
+  margin-top: 12px;
+  background-color: #304269;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+  display: block;
+}
+
+.btn-ver-todas-avaliacoes:hover {
+  background-color: #243954;
+}
+
+/* Modal de Avaliações */
+.modal-avaliacoes {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.modal-avaliacoes-conteudo {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-avaliacoes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-avaliacoes-header h3 {
+  margin: 0;
+  color: #304269;
+  font-size: 1.4rem;
+}
+
+.modal-avaliacoes-fechar {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.modal-avaliacoes-fechar:hover {
+  color: #333;
+}
+
+/* Filtro de Estrelas */
+.modal-avaliacoes-filtro {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  background-color: #f9f9f9;
+}
+
+.modal-avaliacoes-filtro label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #304269;
+}
+
+.filtro-estrelas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro-btn {
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.filtro-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.filtro-btn.filtro-ativo {
+  background-color: #304269;
+  color: white;
+  border-color: #304269;
+}
+
+/* Lista de Avaliações no Modal */
+.modal-avaliacoes-lista {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.avaliacao-item-modal {
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+  margin-bottom: 8px;
+}
+
+.avaliacao-item-modal:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .modal-avaliacoes-conteudo {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .filtro-estrelas {
+    flex-direction: column;
+  }
+  
+  .filtro-btn {
+    width: 100%;
+  }
+}
+
 
 
 
