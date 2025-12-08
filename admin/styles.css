@@ -331,7 +331,6 @@ html, body {
     font-size: 12px;
 }
 
-/* ===== MODALS & FORMS ===== */
 .modal-content {
     border-radius: var(--border-radius);
     border: none;

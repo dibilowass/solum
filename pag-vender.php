@@ -111,7 +111,7 @@ $usuario = $usuStmt->fetch(PDO::FETCH_ASSOC);
       <div class="perfil">
         <div class="foto">
           <?php 
-            $fotoLoja = $loja['lojLogo'] ? 'assets/lojas/' . htmlspecialchars($loja['lojLogo']) : 'assets/imagens/placeholder-loja.png';
+            $fotoLoja = $loja['lojLogo'] ? htmlspecialchars($loja['lojLogo']) : 'assets/imagens/placeholder-loja.png';
           ?>
           <img src="<?php echo $fotoLoja; ?>" alt="<?php echo htmlspecialchars($loja['lojNome']); ?>" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
         </div>
@@ -252,7 +252,7 @@ $usuario = $usuStmt->fetch(PDO::FETCH_ASSOC);
               <div class="form-group">
                 <label for="foto-loja">Foto da Loja</label>
                 <?php 
-                  $fotoLojaAtual = $loja['lojLogo'] ? 'assets/lojas/' . htmlspecialchars($loja['lojLogo']) : null;
+                  $fotoLojaAtual = $loja['lojLogo'] ? htmlspecialchars($loja['lojLogo']) : null;
                   if ($fotoLojaAtual) {
                     echo '<div style="margin-bottom: 10px;">';
                     echo '<img src="' . $fotoLojaAtual . '" alt="Foto atual" style="max-width: 200px; border-radius: 8px;">';

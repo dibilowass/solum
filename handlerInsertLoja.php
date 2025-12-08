@@ -96,10 +96,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Processa upload da foto
         $lojFoto = null;
         if (isset($_FILES['loj-foto']) && $_FILES['loj-foto']['error'] !== UPLOAD_ERR_NO_FILE) {
-            $uploadDir = __DIR__ . '/assets/lojas';
+            // Usa __DIR__ que funciona em qualquer configuração (raiz ou subpasta)
+            $uploadDir = __DIR__ . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'lojas';
+            
+            // Log de debug
+            error_log("Upload iniciado. Dir: " . $uploadDir . " Arquivo: " . $_FILES['loj-foto']['name']);
+            
             $resultado = uploadArquivo($_FILES['loj-foto'], $uploadDir);
             
             if (!$resultado['sucesso']) {
+                error_log("Erro no upload: " . $resultado['erro']);
                 echo "<script>
                     alert('Erro no upload da foto: " . htmlspecialchars($resultado['erro']) . "');
                     window.location.href = 'pag-cadastro-loja.php';
@@ -107,6 +113,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit;
             }
             $lojFoto = 'assets/lojas/' . $resultado['arquivo'];
+        } else {
+            echo "<script>
+                alert('Por favor, selecione uma foto para a loja.');
+                window.location.href = 'pag-cadastro-loja.php';
+            </script>";
+            exit;
         }
 
         // Cria solicitação de aprovação em vez de inserir direto

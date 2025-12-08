@@ -1,8 +1,8 @@
-./* Theme mappings to match global styles (felly.css) */
+
 :root {
     /* map carrinho-specific vars to the global theme variables when available */
-    --primary-color: var(--primary-blue, #304269);
-    --accent-color: var(--primary-orange, #ff6b00);
+    /* --primary-color: var(--primary-blue, #304269);
+    --accent-color: var(--primary-orange, #ff6b00); */
     --secondary-color: var(--primary-blue, #304269);
     --white: var(--white, #ffffff);
     --text-light: var(--medium-gray, #64748B);

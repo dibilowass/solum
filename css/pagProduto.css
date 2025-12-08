@@ -82,7 +82,7 @@
 .product-name {
     font-size: 1.1rem;
     font-weight: bold;
-    color: var(--text-color);
+    /* color: var(--text-color); */
     margin-bottom: 8px;
 }
 
@@ -141,8 +141,10 @@
 .btn-primary {
     background: var(--primary-orange);
     border-color: var(--primary-orange);
-    color: var(--white);
+    color: #174143;
     border-radius: var(--border-radius);
+      border: 2px solid var(--primary-orange);
+    font-weight: 700;
 }
 
 .btn-primary:hover {
@@ -154,14 +156,15 @@
 
 .btn-secondary {
     margin-top: 5px;
-    background: var(--light-yellow);
-    color: var(--primary-orange);
+    background: var(--primary-blue);
+    color: var(--white);
     border: 2px solid var(--primary-orange);
     border-radius: var(--border-radius);
+    font-weight: 700;
 }
 
 .btn-secondary:hover {
     background: var(--primary-orange);
     border-color: var(--primary-orange);
-    color: var(--white);
+    color: #174143;
 }

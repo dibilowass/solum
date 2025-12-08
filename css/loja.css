@@ -6,8 +6,8 @@
 
 .titulo {
     text-align: center;
-    font-size: 4.0rem;
-    color: #2b406d;
+    /* font-size: 4.0rem; */
+    color: #174143;
     margin-bottom: 10px;
     font-weight: bold;
     font-family: 'Zain';
@@ -15,7 +15,7 @@
 
 .titulo-descricao{
     text-align: center; 
-    color: #6c8eb1; 
+    color: #386c6e; 
     margin-bottom: 40px; 
     margin-top: 20px;
     font-size: 1.1rem;

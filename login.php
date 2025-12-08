@@ -38,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-// Se chegou aqui, renderiza a página de login (GET)
 require_once 'utils/header.php';
 ?>
 

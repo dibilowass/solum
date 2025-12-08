@@ -42,7 +42,17 @@ function uploadArquivo($file, $destino, $nomeArquivo = null, $tiposPermitidos = 
 
     // Cria diretório se não existir
     if (!is_dir($destino)) {
-        mkdir($destino, 0755, true);
+        if (!mkdir($destino, 0777, true)) {
+            return ['sucesso' => false, 'arquivo' => null, 'erro' => "Não foi possível criar o diretório: $destino"];
+        }
+        // Garante permissões após criação
+        @chmod($destino, 0777);
+    }
+
+    // Verifica se o diretório é gravável
+    if (!is_writable($destino)) {
+        $perms = substr(sprintf('%o', @fileperms($destino)), -4);
+        return ['sucesso' => false, 'arquivo' => null, 'erro' => "Diretório não é gravável. Permissões: $perms. Caminho: $destino"];
     }
 
     // Gera nome do arquivo
@@ -51,10 +61,11 @@ function uploadArquivo($file, $destino, $nomeArquivo = null, $tiposPermitidos = 
         $nomeArquivo = uniqid() . '_' . time() . '.' . $extensao;
     }
 
-    $caminhoCompleto = $destino . '/' . $nomeArquivo;
+    $caminhoCompleto = $destino . DIRECTORY_SEPARATOR . $nomeArquivo;
 
     // Faz o upload
     if (move_uploaded_file($file['tmp_name'], $caminhoCompleto)) {
+        chmod($caminhoCompleto, 0644);
         return ['sucesso' => true, 'arquivo' => $nomeArquivo, 'erro' => null];
     } else {
         return ['sucesso' => false, 'arquivo' => null, 'erro' => 'Falha ao mover o arquivo para o destino'];
